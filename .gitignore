@@ -1,6 +1,24 @@
+# Dataset (NEU images are not redistributed: download them yourself, see README)
 data/
+*.zip
+
+# Large or regenerable model artifacts (metrics, reports, plots and split.json stay tracked)
 results/*.pt
+results/*.pth
 results/*.onnx
+
+# Python / environments
 __pycache__/
+*.py[cod]
 .venv/
+venv/
+env/
 .ipynb_checkpoints/
+
+# Editor / tool folders and personal notes
+.vscode/
+.idea/
+.github/modernize/
+context.txt
+.DS_Store
+Thumbs.db

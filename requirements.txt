@@ -1,9 +1,14 @@
-# Install PyTorch FIRST with the CUDA build for your RTX 5050 (Blackwell needs CUDA 12.8 or newer):
+# Install PyTorch FIRST with the CUDA build for your GPU (RTX 50-series / Blackwell needs CUDA 12.8 or newer):
 #   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
-# (or the newer cu1xx command shown on pytorch.org/get-started). Then:
+# (or the command shown on pytorch.org/get-started for your hardware). Then:
+#   pip install -r requirements.txt
+#
+# Versions used for the reported results (Python 3.12.10, Windows 11):
+#   torch 2.11.0+cu128, torchvision 0.26.0+cu128, numpy 2.5.5, pillow 13.0.0, scikit-learn 1.10.0,
+#   matplotlib 3.11.2, onnx 1.24.0, onnxruntime 1.32.0
 numpy
 pillow
 scikit-learn
 matplotlib
-onnx
+onnx          # not imported directly; required by torch.onnx.export in src/evaluate_extra.py
 onnxruntime

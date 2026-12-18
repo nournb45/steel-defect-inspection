@@ -61,7 +61,9 @@ def make_split(root, out="results/split.json", seed=42):
 
 
 def load_split(path="results/split.json"):
-    return json.loads(Path(path).read_text())
+    split = json.loads(Path(path).read_text())
+    # split.json was written on Windows; "/" works on every OS, so the same split loads anywhere
+    return {k: [(p.replace("\\", "/"), y) for p, y in v] for k, v in split.items()}
 
 
 MEAN, STD = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]
