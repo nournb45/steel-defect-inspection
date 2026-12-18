@@ -1,0 +1,126 @@
+{
+  "arch": "resnet18",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "pretrained": true,
+  "epochs": 12,
+  "batch_size": 32,
+  "train_time_s": 387.1,
+  "best_val_accuracy": 1.0,
+  "test_accuracy": 0.9962962962962963,
+  "test_macro_f1": 0.9962958389924682,
+  "test_n": 270,
+  "params_m": 11.17959,
+  "confusion_matrix": [
+    [
+      45,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      45,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      45,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      45,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      45,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      44
+    ]
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.22435764001417577,
+      "val_acc": 0.9629629629629629
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.08369557804785331,
+      "val_acc": 1.0
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.023513003248747992,
+      "val_acc": 1.0
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.07278735179386032,
+      "val_acc": 0.9962962962962963
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.021552340296741405,
+      "val_acc": 0.9962962962962963
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.011200962912193644,
+      "val_acc": 0.9888888888888889
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.01501664346480865,
+      "val_acc": 1.0
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.009705476385770207,
+      "val_acc": 1.0
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0021235245953863625,
+      "val_acc": 1.0
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.00492840697643043,
+      "val_acc": 1.0
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.0025019756473874197,
+      "val_acc": 1.0
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.0032536008221787462,
+      "val_acc": 1.0
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "best_model": "mobilenet_v2",
+  "models": {
+    "mobilenet_v2": {
+      "test_accuracy": 0.9925925925925926,
+      "test_macro_f1": 0.9925889328063241,
+      "best_val_accuracy": 1.0,
+      "params_m": 2.231558,
+      "train_time_s": 414.9,
+      "device": "cuda",
+      "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "pretrained": true
+    },
+    "resnet18": {
+      "test_accuracy": 0.9962962962962963,
+      "test_macro_f1": 0.9962958389924682,
+      "best_val_accuracy": 1.0,
+      "params_m": 11.17959,
+      "train_time_s": 387.1,
+      "device": "cuda",
+      "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "pretrained": true
+    }
+  },
+  "robustness_test_accuracy": {
+    "clean": 0.9925925925925926,
+    "blur r=1": 0.3962962962962963,
+    "blur r=2": 0.3074074074074074,
+    "noise sigma=10": 0.7777777777777778,
+    "noise sigma=25": 0.5481481481481482
+  },
+  "onnx": {
+    "file": "mobilenet_v2.onnx",
+    "size_mb": 8.89901,
+    "max_abs_diff_vs_torch": 3.337860107421875e-06,
+    "cpu_latency_ms_mean": 3.609302999884676,
+    "cpu_latency_ms_p95": 4.809734998707426,
+    "runs": 200,
+    "batch_size": 1
+  },
+  "cpu": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+}

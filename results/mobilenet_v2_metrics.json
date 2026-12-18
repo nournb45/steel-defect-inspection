@@ -1,0 +1,126 @@
+{
+  "arch": "mobilenet_v2",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "pretrained": true,
+  "epochs": 12,
+  "batch_size": 32,
+  "train_time_s": 414.9,
+  "best_val_accuracy": 1.0,
+  "test_accuracy": 0.9925925925925926,
+  "test_macro_f1": 0.9925889328063241,
+  "test_n": 270,
+  "params_m": 2.231558,
+  "confusion_matrix": [
+    [
+      45,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      45,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      45,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      45,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      45,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      0,
+      0,
+      43
+    ]
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.552446403609466,
+      "val_acc": 0.9629629629629629
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.03559381259728084,
+      "val_acc": 1.0
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.03227335292730566,
+      "val_acc": 1.0
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.022489370289240165,
+      "val_acc": 0.9925925925925926
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.032721172163086905,
+      "val_acc": 1.0
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.024387756636258247,
+      "val_acc": 1.0
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.009972394080839999,
+      "val_acc": 1.0
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.0076329156377658285,
+      "val_acc": 1.0
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.003579493842847391,
+      "val_acc": 1.0
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.011033435512668468,
+      "val_acc": 1.0
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.008483762306185636,
+      "val_acc": 1.0
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.003492411968725082,
+      "val_acc": 1.0
+    }
+  ]
+}

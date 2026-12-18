@@ -1,6 +1,6 @@
 # Steel Surface Defect Inspection
 
-**Six-class steel defect classifier: [TO FILL]% test accuracy, [TO FILL] ms per image on a laptop CPU through ONNX Runtime ([TO FILL] MB model).**
+**Six-class steel defect classifier: 99.26% test accuracy (MobileNetV2), 3.61 ms per image on a laptop CPU through ONNX Runtime (8.90 MB model).**
 
 On a hot-rolled steel line, a camera sees thousands of strip images per shift. This project asks a small, practical question: can a compact CNN sort six common defect types reliably enough to be a first filter, run on a CPU next to the line, and show *where* it is looking?
 
@@ -8,6 +8,7 @@ On a hot-rolled steel line, a camera sees thousands of strip images per shift. T
 - **NEU surface defect database, classification version (NEU-CLS)**, by K. Song and Y. Yan, Northeastern University, China. 1,800 grayscale images (200 × 200 px), 300 per class: crazing, inclusion, patches, pitted surface, rolled-in scale and scratches.
 - Source: http://faculty.neu.edu.cn/songkc/en/zdylm/263265/list/index.htm (mirrors exist on Kaggle and figshare).
 - **Licence:** the authors provide it free for research use and ask for citation; it has no formal open-source licence. The images are therefore **not** in this repo. Download them yourself and put them in `data/NEU-CLS/` (any sub-folder layout works; labels come from file names like `Cr_12.bmp` or from class-named folders).
+- **Copy used for the results below:** the Kaggle mirror `kaustubhdikshit/neu-surface-defect-database` (the NEU-DET release: the same six classes, 300 JPEG images each, plus box annotations that are not used here). Its train and validation folders were merged and re-split by this project. One image, `patches_105.jpg`, is a byte-identical copy of `patches_101.jpg` and was removed so it cannot sit in both train and test: **1,799 images** (patches has 299).
 - Citation: K. Song and Y. Yan, "A noise robust method based on completed local binary patterns for hot-rolled steel strip surface defects," *Applied Surface Science*, 285, 858–864, 2013.
 
 ## Method
@@ -21,20 +22,21 @@ On a hot-rolled steel line, a camera sees thousands of strip images per shift. T
 ## Results (from `results/metrics.json`)
 | Model | Params | Test accuracy | Macro-F1 | Train time (RTX 5050) |
 |---|---|---|---|---|
-| ResNet18 | [TO FILL] M | [TO FILL] | [TO FILL] | [TO FILL] s |
-| MobileNetV2 | [TO FILL] M | [TO FILL] | [TO FILL] | [TO FILL] s |
+| ResNet18 | 11.18 M | 0.9963 | 0.9963 | 387.1 s |
+| MobileNetV2 | 2.23 M | 0.9926 | 0.9926 | 414.9 s |
 
-| Test condition (selected model) | Accuracy |
+Both models reached 1.0000 validation accuracy (from epoch 2), so they tie on the selection criterion; the evaluation script selected **MobileNetV2**, and the robustness, Grad-CAM and ONNX results below are for it. Test set: 270 images, 45 per class.
+
+| Test condition (selected model: MobileNetV2) | Accuracy |
 |---|---|
-| Clean | [TO FILL] |
-| Blur r=1 / r=2 | [TO FILL] / [TO FILL] |
-| Noise σ=10 / σ=25 | [TO FILL] / [TO FILL] |
+| Clean | 0.9926 |
+| Blur r=1 / r=2 | 0.3963 / 0.3074 |
+| Noise σ=10 / σ=25 | 0.7778 / 0.5481 |
 
-ONNX on CPU ([TO FILL: CPU model]): [TO FILL] MB, mean [TO FILL] ms, p95 [TO FILL] ms per image. Max difference vs PyTorch: [TO FILL].
+ONNX on CPU (AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD): 8.90 MB, mean 3.61 ms, p95 4.81 ms per image (batch 1, 200 runs). Max difference vs PyTorch: 3.34e-06.
 
-![Confusion matrix](results/resnet18_confusion_matrix.png)
-![Grad-CAM](results/resnet18_gradcam.png)
-*(Replace with the file names of the selected model if it is MobileNetV2.)*
+![Confusion matrix](results/mobilenet_v2_confusion_matrix.png)
+![Grad-CAM](results/mobilenet_v2_gradcam.png)
 
 **What I learned:** [TO FILL after the run, in two or three of your own sentences. For example, which classes get confused, and how much accuracy drops under noise.]
 
