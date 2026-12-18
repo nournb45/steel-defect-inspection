@@ -1,0 +1,9 @@
+# Install PyTorch FIRST with the CUDA build for your RTX 5050 (Blackwell needs CUDA 12.8 or newer):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+# (or the newer cu1xx command shown on pytorch.org/get-started). Then:
+numpy
+pillow
+scikit-learn
+matplotlib
+onnx
+onnxruntime

@@ -1,0 +1,6 @@
+data/
+results/*.pt
+results/*.onnx
+__pycache__/
+.venv/
+.ipynb_checkpoints/
