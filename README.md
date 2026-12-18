@@ -1,6 +1,6 @@
 # Steel Surface Defect Inspection
 
-**Six-class steel surface defect classifier: 99.26% test accuracy with MobileNetV2 (2.2 M parameters), 3.61 ms per image on a laptop CPU through ONNX Runtime (8.90 MB model).**
+**Six-class steel surface defect classifier: 99.26% test accuracy with MobileNetV2 (2.23 M parameters), 3.61 ms per image on a laptop CPU through ONNX Runtime (8.90 MB model).**
 
 On a hot-rolled steel line, a camera sees thousands of strip images per shift. This project asks a small, practical question: can a compact CNN sort six common defect types reliably enough to be a first filter, run on a CPU next to the line, and show *where* it is looking? It also measures where that answer stops being true (blur, noise, unseen conditions).
 
